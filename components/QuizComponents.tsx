@@ -31,7 +31,7 @@ export const IntroScreen: React.FC<{ name: string, onStart: () => void }> = ({ n
             {name ? name.split(' ')[0] : 'Seja bem-vindo(a)'}
          </h1>
          <p className="text-slate-600 text-xl leading-relaxed font-medium mb-4">
-            Responda 6 perguntas rápidas para descobrir se o e-book Alimentação Inteligente: Como eu perdi 158 kg em 9 meses é o ideal para você.
+            Responda a seis perguntas para refletir sobre seus hábitos e conhecer o e-book Alimentação Inteligente. O resultado é educativo.
          </p>
          <p className="text-slate-400 text-sm font-light mb-12 italic">
             É simples, prático e leva menos de 1 minuto.

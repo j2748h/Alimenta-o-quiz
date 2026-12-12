@@ -7,7 +7,18 @@ export const BACKGROUND_GRADIENTS = [
 ];
 
 export const INSTAGRAM_URL = "https://www.instagram.com";
-export const WHATSAPP_URL = "https://pay.cakto.com.br/v34zarp_916600";
+export const getCheckoutUrl = (placement: string) => {
+  const checkout = new URL("https://pay.cakto.com.br/38b84mp_1455984");
+  const tracking = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+    const value = tracking.get(key);
+    if (value && /^[a-zA-Z0-9_.-]{1,80}$/.test(value)) checkout.searchParams.set(key, value);
+  }
+  if (!checkout.searchParams.has("utm_source")) checkout.searchParams.set("utm_source", "quiz");
+  if (!checkout.searchParams.has("utm_content")) checkout.searchParams.set("utm_content", placement);
+  return checkout.toString();
+};
+export const WHATSAPP_URL = "";
 
 export const QUESTIONS: Question[] = [
   {
@@ -74,12 +85,12 @@ export const QUESTIONS: Question[] = [
 
 export const FAQS: FAQItem[] = [
   {
-    question: "O que é o E-book Alimentação Inteligente: Como eu perdi 158 kg em 9 meses?",
-    answer: "É um e-book prático desenvolvido para ajudar você a melhorar seus hábitos alimentares passo a passo, baseando-se no método real que me permitiu vencer a obesidade mórbida perdendo 158 kg em 9 meses."
+    question: "O que é o e-book Alimentação Inteligente?",
+    answer: "É um guia educativo em PDF de 114 páginas com 30 receitas, 20 exercícios e um plano de 30 dias."
   },
   {
     question: "Para quem é indicado este guia?",
-    answer: "Para quem quer ter mais disposição, manter o peso sob controle ou desenvolver hábitos saudáveis, mesmo que tenha pouco tempo e não saiba por onde começar."
+    answer: "Para quem quer organizar refeições e hábitos com exemplos práticos. Não substitui orientação individual de saúde."
   },
   {
     question: "Preciso comprar ingredientes caros ou raros?",
@@ -95,6 +106,6 @@ export const FAQS: FAQItem[] = [
   },
   {
     question: "O pagamento é seguro?",
-    answer: "Sim! O pagamento é realizado através de uma plataforma integrada criptografada, 100% segura que aceita Cartão de Crédito, Pix e boleto."
+    answer: "O pagamento é feito na Cakto. Confira os meios disponíveis, a taxa da plataforma e o valor final no checkout."
   }
 ];
