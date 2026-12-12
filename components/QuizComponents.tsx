@@ -91,7 +91,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       <div className="mb-14">
         <div className="flex justify-between items-end mb-4">
           <span className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-300">
-            Diagnóstico • Passo {currentStep + 1} de {totalSteps}
+            Quiz • Passo {currentStep + 1} de {totalSteps}
           </span>
           <div className="flex items-center gap-2">
             <span className="text-xs font-black text-emerald-600">

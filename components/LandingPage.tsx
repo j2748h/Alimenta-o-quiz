@@ -239,7 +239,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Entrega Digital</span>
             </div>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-slate-950 tracking-tight">
-              O que você recebe imediatamente após a compra
+              O que você recebe após a aprovação do pagamento
             </h2>
             <p className="text-slate-600 font-light max-w-3xl mx-auto text-lg leading-relaxed">
                O acesso ao PDF é liberado após a aprovação do pagamento.

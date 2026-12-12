@@ -71,13 +71,13 @@ const App: React.FC = () => {
                 <div className="absolute inset-0 bg-emerald-500 rounded-full blur-3xl opacity-20 animate-pulse"></div>
                 <ClipboardList className="w-16 h-16 text-emerald-500 mx-auto relative z-10" />
             </div>
-            <h2 className="text-3xl font-serif font-bold text-white mb-6 tracking-tight">Analisando Hábitos Alimentares...</h2>
+            <h2 className="text-3xl font-serif font-bold text-white mb-6 tracking-tight">Preparando seu resumo...</h2>
             <div className="max-w-xs mx-auto space-y-6">
                 <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 w-full animate-shine"></div>
                 </div>
                 <p className="text-slate-400 text-sm font-light italic leading-relaxed">
-                  "Sincronizando suas respostas com as diretrizes do e-book Alimentação Inteligente: Como eu perdi 158 kg em 9 meses."
+                  "Organizando as respostas do questionário de hábitos."
                 </p>
             </div>
         </div>
