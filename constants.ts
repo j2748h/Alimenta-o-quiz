@@ -7,8 +7,8 @@ export const BACKGROUND_GRADIENTS = [
 ];
 
 export const INSTAGRAM_URL = "https://www.instagram.com";
-const checkoutSources = new Set(["tiktok", "instagram", "blogger", "whatsapp"]);
-const checkoutMediums = new Set(["organic_social", "referral", "organic"]);
+const checkoutSources = new Set(["tiktok", "instagram", "blogger", "blog_vercel", "whatsapp"]);
+const checkoutMediums = new Set(["organic_social", "referral", "organic", "owned_content"]);
 const checkoutCampaign = "sss_30dias_dez2026";
 const checkoutPlacements = new Set(["oferta_quiz","resultado_quiz"]);
 
