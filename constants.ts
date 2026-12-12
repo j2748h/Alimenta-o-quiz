@@ -7,15 +7,25 @@ export const BACKGROUND_GRADIENTS = [
 ];
 
 export const INSTAGRAM_URL = "https://www.instagram.com";
+const checkoutSources = new Set(["tiktok", "instagram", "blogger", "whatsapp"]);
+const checkoutMediums = new Set(["organic_social", "referral", "organic"]);
+const checkoutCampaign = "sss_30dias_dez2026";
+const checkoutPlacements = new Set(["oferta_quiz","resultado_quiz"]);
+
 export const getCheckoutUrl = (placement: string) => {
   const checkout = new URL("https://pay.cakto.com.br/38b84mp_1455984");
-  const tracking = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
-    const value = tracking.get(key);
-    if (value && /^[a-zA-Z0-9_.-]{1,80}$/.test(value)) checkout.searchParams.set(key, value);
+  const incoming = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const source = incoming.get("utm_source");
+  const medium = incoming.get("utm_medium");
+  const allowedSource = source !== null && checkoutSources.has(source);
+  checkout.searchParams.set("utm_source", allowedSource ? source : "quiz");
+  if (allowedSource && medium !== null && checkoutMediums.has(medium)) {
+    checkout.searchParams.set("utm_medium", medium);
   }
-  if (!checkout.searchParams.has("utm_source")) checkout.searchParams.set("utm_source", "quiz");
-  if (!checkout.searchParams.has("utm_content")) checkout.searchParams.set("utm_content", placement);
+  if (allowedSource && incoming.get("utm_campaign") === checkoutCampaign) {
+    checkout.searchParams.set("utm_campaign", checkoutCampaign);
+  }
+  checkout.searchParams.set("utm_content", checkoutPlacements.has(placement) ? placement : "oferta_quiz");
   return checkout.toString();
 };
 export const WHATSAPP_URL = "";
