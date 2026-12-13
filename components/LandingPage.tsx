@@ -101,7 +101,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
     <div className="min-h-screen bg-white font-sans text-slate-900 overflow-x-hidden selection:bg-emerald-600/10">
       
       {/* --- HERO SECTION --- */}
-      <section className="relative flex items-center pt-20 pb-24 px-6 overflow-hidden bg-white">
+      <section className="sss-brand-hero relative flex items-center pt-14 pb-20 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-10%] right-[-10%] w-[70%] h-[90%] bg-emerald-50/60 rounded-full blur-[120px] animate-pulse-soft"></div>
           <div className="absolute bottom-[-5%] left-[-5%] w-[50%] h-[70%] bg-green-50/40 rounded-full blur-[100px]"></div>
@@ -141,12 +141,12 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
             <div className="flex flex-col items-center gap-8 pt-6">
               <button
                 onClick={onStart}
-                className="group relative w-full sm:w-auto overflow-hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-8 px-20 rounded-[2.5rem] text-lg shadow-2xl shadow-emerald-200 transition-all active:scale-95 flex items-center justify-center gap-4"
+                className="group relative w-full sm:w-auto overflow-hidden sss-brand-primary text-white font-bold py-6 px-5 sm:px-14 rounded-[2.5rem] text-lg shadow-2xl shadow-emerald-200 transition-all active:scale-95 flex items-center justify-center gap-4"
               >
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shine pointer-events-none"></div>
                 <div className="flex flex-col items-start leading-tight text-left">
                     <span className="text-sm opacity-80 font-normal uppercase tracking-widest">Iniciar Questionário</span>
-                    <span className="text-2xl">FAZER TESTE RÁPIDO</span>
+                    <span className="text-lg sm:text-2xl">FAZER TESTE RÁPIDO</span>
                 </div>
                 <ArrowRight className="w-8 h-8 group-hover:translate-x-1 transition-transform" />
               </button>
@@ -349,7 +349,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
               </p>
             </div>
 
-            <a href={getCheckoutUrl("oferta_quiz")} className="group relative inline-flex items-center gap-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 px-8 rounded-[2rem] shadow-xl shadow-emerald-100 transition-all active:scale-95">
+            <a href={getCheckoutUrl("oferta_quiz")} className="group relative inline-flex items-center gap-4 sss-brand-primary text-white font-bold py-6 px-8 rounded-[2rem] shadow-xl shadow-emerald-100 transition-all active:scale-95">
               Comprar o e-book na Cakto
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -399,7 +399,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           <div className="mt-16 text-center">
             <button
               onClick={onStart}
-              className="group relative inline-flex items-center gap-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 px-12 rounded-[2rem] shadow-xl shadow-emerald-100 transition-all active:scale-95"
+              className="group relative inline-flex items-center gap-4 sss-brand-primary text-white font-bold py-6 px-12 rounded-[2rem] shadow-xl shadow-emerald-100 transition-all active:scale-95"
             >
               Começar Teste Rápido
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

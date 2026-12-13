@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import './sss-brand.css';
 import { AppState, UserData, PopupConfig, SelectedAnswers } from './types';
 import { QUESTIONS } from './constants';
 import LandingPage from './components/LandingPage';
@@ -7,6 +8,15 @@ import ResultScreen from './components/ResultScreen';
 import CountdownScreen from './components/CountdownScreen';
 import { IntroScreen, QuestionCard, ToastFeedback } from './components/QuizComponents';
 import { Heart, ClipboardList } from 'lucide-react';
+
+const BrandHeader: React.FC = () => (
+  <header className="sss-brand-header">
+    <div className="sss-brand-inner">
+      <img src="/saude-sem-segredos.svg" width="42" height="42" alt="" />
+      <div><strong>Saúde Sem Segredos</strong><span>Quiz de hábitos</span></div>
+    </div>
+  </header>
+);
 
 const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>(AppState.LANDING);
@@ -91,6 +101,7 @@ const App: React.FC = () => {
       <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-br from-slate-50 via-white to-emerald-50/30"></div>
       
       <div className="relative z-10">
+        <BrandHeader />
         <ToastFeedback config={popupConfig} />
         {appState === AppState.LANDING && <LandingPage onStart={handleLandingStart} />}
         {appState === AppState.WELCOME && <WelcomeScreen onComplete={handleWelcomeComplete} />}

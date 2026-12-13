@@ -1,0 +1,10 @@
+.sss-brand-header{position:relative;background:#fcf7e9;border-bottom:1px solid #e5d6af;color:#174b38}
+.sss-brand-inner{display:flex;align-items:center;gap:12px;width:min(100% - 32px,72rem);min-height:68px;margin-inline:auto}
+.sss-brand-inner img{display:block;flex:none}
+.sss-brand-inner strong,.sss-brand-inner span{display:block}
+.sss-brand-inner strong{font-size:16px;line-height:1.25}
+.sss-brand-inner span{margin-top:3px;font-size:12px;color:#496355}
+.sss-brand-hero{background:linear-gradient(135deg,#e2f0e4,#fffdf7 82%)}
+.sss-brand-primary{background-color:#14553d}
+.sss-brand-primary:hover{background-color:#0e4030}
+.sss-brand-primary:focus-visible{outline:3px solid #855b19;outline-offset:4px}
