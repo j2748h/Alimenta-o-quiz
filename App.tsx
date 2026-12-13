@@ -1,13 +1,11 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import './sss-brand.css';
-import { AppState, UserData, PopupConfig, SelectedAnswers } from './types';
+import { AppState, PopupConfig, SelectedAnswers } from './types';
 import { QUESTIONS } from './constants';
 import LandingPage from './components/LandingPage';
-import WelcomeScreen from './components/WelcomeScreen';
 import ResultScreen from './components/ResultScreen';
-import CountdownScreen from './components/CountdownScreen';
-import { IntroScreen, QuestionCard, ToastFeedback } from './components/QuizComponents';
-import { Heart, ClipboardList } from 'lucide-react';
+import { QuestionCard, ToastFeedback } from './components/QuizComponents';
+import { ClipboardList } from 'lucide-react';
 
 const BrandHeader: React.FC = () => (
   <header className="sss-brand-header">
@@ -20,20 +18,14 @@ const BrandHeader: React.FC = () => (
 
 const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>(AppState.LANDING);
-  const [userData, setUserData] = useState<UserData>({ name: '', age: '' });
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<SelectedAnswers>({});
   const [popupConfig, setPopupConfig] = useState<PopupConfig>({ isVisible: false, title: '', message: '' });
 
-  const handleLandingStart = () => setAppState(AppState.WELCOME);
-  
-  const handleWelcomeComplete = (name: string, age: string) => {
-    setUserData({ name, age });
-    setAppState(AppState.INTRO);
+  const handleLandingStart = () => {
+    setAppState(AppState.QUIZ);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
-
-  const handleStartAnalysis = () => setAppState(AppState.COUNTDOWN);
-  const handleCountdownComplete = () => setAppState(AppState.QUIZ);
 
   const handleSelectAnswer = (value: string) => {
     setAnswers(prev => ({ ...prev, [currentQuestionIndex]: value }));
@@ -45,14 +37,13 @@ const App: React.FC = () => {
   };
 
   const handleNext = () => {
-    const selectedValue = answers[currentQuestionIndex];
 
     if (currentQuestionIndex === 2) {
-      triggerToast({ message: "Seus hábitos alimentares estão ficando claros para nós. Uma nutrição equilibrada é saúde!" });
+      triggerToast({ message: "Você chegou à metade. Continue no seu ritmo!" });
     }
     
     if (currentQuestionIndex === 4) {
-      triggerToast({ message: "Sua visão sobre saúde está excelente. Quase lá!" });
+      triggerToast({ message: "Falta só mais uma pergunta." });
     }
 
     const nextIndex = currentQuestionIndex + 1;
@@ -104,9 +95,6 @@ const App: React.FC = () => {
         <BrandHeader />
         <ToastFeedback config={popupConfig} />
         {appState === AppState.LANDING && <LandingPage onStart={handleLandingStart} />}
-        {appState === AppState.WELCOME && <WelcomeScreen onComplete={handleWelcomeComplete} />}
-        {appState === AppState.INTRO && <IntroScreen name={userData.name} onStart={handleStartAnalysis} />}
-        {appState === AppState.COUNTDOWN && <CountdownScreen onComplete={handleCountdownComplete} />}
         {appState === AppState.QUIZ && (
           <div className="min-h-screen py-10 px-6 flex items-center justify-center relative">
             <QuestionCard
@@ -121,7 +109,7 @@ const App: React.FC = () => {
             />
           </div>
         )}
-        {appState === AppState.RESULT && <ResultScreen userData={userData} answers={answers} />}
+        {appState === AppState.RESULT && <ResultScreen answers={answers} />}
       </div>
     </div>
   );

@@ -1,29 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { UserData, SelectedAnswers } from '../types';
-import { QUESTIONS, getCheckoutUrl } from '../constants';
-import { 
-  Heart, 
-  ShieldCheck, 
-  Star, 
-  Clock, 
-  ArrowRight,
-  Calculator,
-  Apple,
-  Sparkles,
-  Zap,
-  BookOpen,
-  Lock,
-  ChevronRight,
-  TrendingUp,
-  Award
-} from 'lucide-react';
+import { SelectedAnswers } from '../types';
+import { QUESTIONS } from '../constants';
+import { ArrowRight, MessageCircle, ShieldCheck, Star } from 'lucide-react';
 
 interface ResultScreenProps {
-  userData: UserData;
   answers: SelectedAnswers;
 }
 
-const ResultScreen: React.FC<ResultScreenProps> = ({ userData, answers }) => {
+const ResultScreen: React.FC<ResultScreenProps> = ({ answers }) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -42,29 +26,30 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ userData, answers }) => {
   let badgeText = "";
   let descriptionText = "";
   let feedbackText = "";
-  let textColorClass = "";
 
   if (totalScore <= 4) {
     badgeColor = "bg-emerald-100 text-emerald-800 border-emerald-200";
-    textColorClass = "text-emerald-600";
     badgeText = "Rotina mais organizada";
     descriptionText = "Suas respostas sugerem que planejar a alimentação já faz parte da sua rotina.";
     feedbackText = "O guia é opcional. Você pode consultá-lo se quiser novas ideias de receitas e organização.";
   } else if (totalScore <= 10) {
     badgeColor = "bg-amber-100 text-amber-800 border-amber-200";
-    textColorClass = "text-amber-600";
     badgeText = "Hábitos para explorar";
     descriptionText = "Suas respostas sugerem alguns pontos da rotina que você pode explorar.";
     feedbackText = "Experimente começar por um ajuste que caiba no seu dia, como planejar uma ou duas refeições.";
   } else {
     badgeColor = "bg-rose-100 text-rose-800 border-rose-200";
-    textColorClass = "text-rose-600";
     badgeText = "Planejamento pode ajudar";
     descriptionText = "Suas respostas indicam que talvez seja útil começar com uma organização mais simples das refeições.";
     feedbackText = "O guia traz exemplos educativos. Se precisar de orientação individual, procure um profissional de saúde.";
   }
 
-  const userName = userData.name ? userData.name.split(' ')[0] : 'Parceiro(a)';
+  const whatsappMessage = [
+    'Olá! Fiz o quiz de hábitos do Saúde Sem Segredos.',
+    `Resumo educativo do meu resultado: ${badgeText}.`,
+    'Tenho interesse no Saúde Sem Segredos e gostaria de saber mais sobre o projeto.'
+  ].join('\n');
+  const whatsappUrl = `https://wa.me/5598989190240?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 pb-24 overflow-x-hidden selection:bg-emerald-600 selection:text-white">
@@ -79,7 +64,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ userData, answers }) => {
              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-700 font-mono">Resultado do quiz de hábitos</span>
           </div>
           <h1 className="text-4xl md:text-[4.5rem] font-serif font-bold text-slate-950 mb-8 leading-[1.05] tracking-tighter">
-            {userName}, o seu resultado <br/>
+            Seu resultado <br/>
             <span className="italic font-light text-emerald-600">está pronto.</span>
           </h1>
         </div>
@@ -153,11 +138,11 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ userData, answers }) => {
 
           {/* OFERTA ESPECIAL COMPONENT */}
           <div className="bg-white rounded-[4rem] p-8 md:p-16 border-2 border-emerald-500/30 shadow-premium relative overflow-hidden max-w-3xl mx-auto text-center space-y-10">
-            {/* Urgency Badge */}
+            
              <div className="pt-6 space-y-4">
                <h3 className="text-3xl md:text-4xl font-serif font-bold text-slate-950">Conheça o e-book</h3>
                <p className="text-slate-500 font-light leading-relaxed max-w-lg mx-auto">
-                 Alimentação Inteligente, do Saúde Sem Segredos. Pagamento único na Cakto.
+                 Quer saber mais sobre o Alimentação Inteligente e o projeto Saúde Sem Segredos? Converse com a gente no WhatsApp.
                </p>
              </div>
 
@@ -179,19 +164,19 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ userData, answers }) => {
 
               {/* Call to action button */}
               <a 
-                 href={getCheckoutUrl("resultado_quiz")}
+                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative w-full overflow-hidden bg-emerald-600 text-white font-bold py-8 px-8 rounded-[2.5rem] shadow-2xl shadow-emerald-200 hover:bg-emerald-700 hover:scale-[1.02] active:scale-98 transition-all flex items-center justify-center gap-4 text-xl tracking-wide uppercase"
               >
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shine pointer-events-none"></div>
-                <Award className="w-6 h-6 shrink-0" />
-                <span>GARANTIR MEU ACESSO AGORA</span>
+                <MessageCircle className="w-6 h-6 shrink-0" />
+                <span>Conversar no WhatsApp</span>
                 <ArrowRight className="w-6 h-6 group-hover:translate-x-1.5 transition-transform shrink-0" />
               </a>
 
                <p className="text-xs text-slate-500">
-                 Conteúdo educativo. O resultado do quiz não é avaliação médica ou nutricional.
+                 O WhatsApp abre com um resumo educativo do resultado. Você pode revisar e editar a mensagem antes de enviar. O quiz não é uma avaliação médica ou nutricional.
                </p>
             </div>
           </div>
