@@ -158,7 +158,9 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ answers }) => {
             <div className="space-y-6 max-w-xl mx-auto">
               <div className="text-slate-500 text-sm font-light space-y-1">
                  <p>✓ Acesso digital após a aprovação do pagamento.</p>
-                 <p>✓ PDF para ler no celular, tablet ou computador.</p>
+                 <p>✓ Pagamento único, sem renovação. Depois de baixar o PDF, ele fica com você.</p>
+                 <p>✓ Futuras edições do e-book e revisões do plano de 30 dias sem nova cobrança. Novas receitas todos os meses.</p>
+                 <p>✓ Grupo privado de compradores para trocar ideias e sugerir melhorias, com ofertas especiais e cupons quando disponíveis.</p>
                  <p>✓ Garantia de 7 dias.</p>
               </div>
 
