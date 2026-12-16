@@ -151,7 +151,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ answers }) => {
                <div className="space-y-2">
                  <p className="text-slate-500 text-sm">Preço-base</p>
                  <p className="text-4xl md:text-5xl font-black text-emerald-700">R$ 22,90</p>
-                 <p className="text-slate-500 text-sm">A Cakto mostra a taxa, o desconto no Pix e o total antes de pagar.</p>
+                 <p className="text-slate-500 text-sm">Confira o total, as taxas e os descontos disponíveis na Cakto antes de pagar.</p>
                </div>
             </div>
 
@@ -159,10 +159,15 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ answers }) => {
               <div className="text-slate-500 text-sm font-light space-y-1">
                  <p>✓ Acesso digital após a aprovação do pagamento.</p>
                  <p>✓ Pagamento único, sem renovação. Depois de baixar o PDF, ele fica com você.</p>
-                 <p>✓ Futuras edições do e-book e revisões do plano de 30 dias sem nova cobrança. Novas receitas todos os meses.</p>
-                 <p>✓ Grupo privado de compradores para trocar ideias e sugerir melhorias, com ofertas especiais e cupons quando disponíveis.</p>
+                 <p>✓ Futuras edições do e-book e revisões do plano de 30 dias sem nova cobrança. Receitas mensais na área de membros, conforme publicação.</p>
+                 <p>✓ Grupo privado de compradores em preparação. Quando disponível, a entrada será opcional e por convite privado após confirmar a compra.</p>
                  <p>✓ Garantia de 7 dias.</p>
               </div>
+
+              <p className="text-sm text-slate-600">
+                Já comprou? Procure o e-mail de confirmação da Cakto ou{' '}
+                <a href="https://e-book-alimenta-o.vercel.app/#recuperar-acesso" className="font-bold text-emerald-700 underline underline-offset-4">veja como recuperar o acesso</a>.
+              </p>
 
               {/* Call to action button */}
               <a 
