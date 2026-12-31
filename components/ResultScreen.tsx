@@ -149,7 +149,8 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ answers }) => {
             {/* Price Box */}
             <div className="p-8 bg-emerald-50/50 rounded-[2.5rem] border border-emerald-100/80 max-w-md mx-auto relative overflow-hidden">
                <div className="space-y-2">
-                 <p className="text-slate-500 text-sm">Preço-base</p>
+                 <p className="text-slate-500 text-sm">Preço normal: <del>R$ 45,80</del></p>
+                 <p className="text-emerald-700 text-sm font-bold">Com 50% de desconto</p>
                  <p className="text-4xl md:text-5xl font-black text-emerald-700">R$ 22,90</p>
                  <p className="text-slate-500 text-sm">Confira o total, as taxas e os descontos disponíveis na Cakto antes de pagar.</p>
                </div>
