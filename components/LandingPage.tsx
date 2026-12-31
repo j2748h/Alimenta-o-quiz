@@ -334,7 +334,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           <div className="bg-white rounded-[3.5rem] p-10 md:p-14 border border-slate-200/60 max-w-3xl mx-auto shadow-premium text-center space-y-8 relative overflow-hidden">
             <div className="space-y-4">
               <h3 className="text-2xl md:text-3xl font-serif font-bold text-emerald-600">
-                 Preço-base: R$ 22,90
+                 <span className="block text-sm font-sans font-medium text-slate-500">Preço normal: <del>R$ 45,80</del></span>
+                 <span className="block mt-2">R$ 22,90</span>
+                 <span className="block mt-1 text-sm font-sans font-bold">50% de desconto</span>
                </h3>
                <p className="text-slate-600 font-light text-base leading-relaxed max-w-xl mx-auto">
                  Confira a taxa da plataforma, o desconto no Pix e o total no checkout.
